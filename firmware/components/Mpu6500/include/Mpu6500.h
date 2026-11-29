@@ -52,6 +52,7 @@ struct GyroscopeReading {
 };
 class Mpu6500 {
   private:
+  // Registers
     static constexpr uint8_t POWER_MANAGEMENT_REGISTER = 0x6B;
     static constexpr uint8_t MPU_ADDRESS = 0x68;
     static constexpr uint8_t SIGNAL_PATH_RESET_ADDRESS = 0x68;
@@ -62,10 +63,17 @@ class Mpu6500 {
     static constexpr uint8_t GYRO_ADDRESS = 0x43;
     static constexpr uint8_t ACCEL_ADDRESS = 0x3B;
     static constexpr uint8_t WHO_AM_I_VALUE = 0x70;
-    static constexpr i2c_port_num_t i2c_port = 0;
+
+   // Configuration Parameters 
+    static constexpr i2c_port_num_t I2C_PORT = 0;
     static constexpr gpio_num_t I2C_SDA_PIN = 8;
     static constexpr gpio_num_t I2C_SCL_PIN = 9;
     static constexpr uint8_t I2C_GLITCH_IGNORE_CNT = 7;
+    static constexpr uint32_t MPU_SCL_SPEED = 100000;
+    i2c_master_bus_handle_t i2cBusHandle;
+    i2c_master_dev_handle_t mpuDevHandle;
+
+    static constexpr char *TAG = "MPU DRIVER";
     float accelConfigRate = 16384;
     float gyroConfigRate = 131;
     bool isMpuReady = false;
