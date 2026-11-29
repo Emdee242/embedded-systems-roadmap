@@ -6,26 +6,7 @@
 #include <optional>
 Mpu6500::Mpu6500(TwoWire& tw) : MpuWire(tw){};
 Logger firstLog;
-Result Mpu6500::beginWrite(uint8_t registerAddress) {
-    MpuWire.beginTransmission(MPU_ADDRESS);
-    MpuWire.write(registerAddress);
-    int storeTransmission = MpuWire.endTransmission(false);
-    if (storeTransmission == 0) {
-        return Result::SUCCESS;
-    } else if (storeTransmission == 1) {
-        return Result::TOO_MANY_BYTES;
-    } else if (storeTransmission == 2) {
-        return Result::INVALID_SENSOR;
-    } else if (storeTransmission == 3) {
-        return Result::INVALID_REG;
-    } else if (storeTransmission == 4) {
-        return Result::ERROR;
-    } else if (storeTransmission == 5) {
-        return Result::TIMEOUT;
-    } else {
-        return Result::NULL_RETURN_TYPE;
-    }
-}
+
 std::optional<uint8_t> Mpu6500::read() {
     int storeRequest = MpuWire.requestFrom(MPU_ADDRESS, 1);
     if (storeRequest == 1) {
