@@ -35,12 +35,12 @@ Every milestone builds upon the previous one.
 
 ## Roadmap
 
-- [ ] Milestone 1 — Embedded C++ Foundations
-- [ ] Milestone 2 — Hardware Communication
-- [ ] Milestone 3 — Driver Development
-- [ ] Milestone 4 — Firmware Architecture
-- [ ] Milestone 5 — Professional Firmware Practices
-- [ ] Milestone 6 — FreeRTOS
+- [x] Milestone 1 — Embedded C++ Foundations
+- [x] Milestone 2 — Hardware Communication
+- [x] Milestone 3 — Driver Development
+- [x] Milestone 4 — Firmware Architecture
+- [x] Milestone 5 — Professional Firmware Practices
+- [x] Milestone 6 — FreeRTOS
 - [ ] Milestone 7 — ESP-IDF
 - [ ] Milestone 8 — Networking & Industrial IoT
 
