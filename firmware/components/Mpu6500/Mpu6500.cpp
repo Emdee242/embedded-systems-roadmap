@@ -7,26 +7,21 @@
 Mpu6500::Mpu6500(TwoWire& tw) : MpuWire(tw){};
 Logger firstLog;
 
-std::optional<uint8_t> Mpu6500::read() {
-    int storeRequest = MpuWire.requestFrom(MPU_ADDRESS, 1);
-    if (storeRequest == 1) {
-        int registerValue = MpuWire.read();
-        return registerValue;
-    } else {
-        return {};
-    }
+uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress) {
+    uint8_t registerValue;
+    ESP_ERROR_CHECK(i2c_master_transmit_receive(mpuDevHandle, &registerAddress, sizeof(registerAddress), &registerValue, 1, -1));
+    return registerValue;
 }
-void Mpu6500::write(uint8_t registerAddress,
-                    std::optional<uint8_t> registerValue, uint8_t value,
+void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
+                    uint8_t registerValue, uint8_t value,
                     uint8_t mask) {
-    if (registerValue) {
-        uint8_t writeValue = (*registerValue & ~mask) | value;
-        MpuWire.beginTransmission(MPU_ADDRESS);
-        MpuWire.write(registerAddress);
-        MpuWire.write(writeValue);
-        MpuWire.endTransmission(true);
+        uint8_t writeValue = (registerValue & ~mask) | value && mask;
+        uint8_t dataWrite[] = {
+                                registerAddress,
+                                writeValue
+        };
+        ESP_ERROR_CHECK(i2c_master_transmit(mpuDevHandle, dataWrite, sizeof(dataWrite), -1));
     }
-}
 Result Mpu6500::begin() {
     i2c_master_bus_config i2c_mst_config = {
     .clk_source = I2C_CLK_SRC_DEFAULT,
