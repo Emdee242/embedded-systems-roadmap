@@ -6,23 +6,7 @@
 #include <optional>
 Mpu6500::Mpu6500(TwoWire& tw) : MpuWire(tw){};
 Logger firstLog;
-
-uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress) {
-    uint8_t registerValue;
-    ESP_ERROR_CHECK(i2c_master_transmit_receive(mpuDevHandle, &registerAddress, sizeof(registerAddress), &registerValue, 1, -1));
-    return registerValue;
-}
-void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
-                    uint8_t registerValue, uint8_t value,
-                    uint8_t mask) {
-        uint8_t writeValue = (registerValue & ~mask) | value && mask;
-        uint8_t dataWrite[] = {
-                                registerAddress,
-                                writeValue
-        };
-        ESP_ERROR_CHECK(i2c_master_transmit(mpuDevHandle, dataWrite, sizeof(dataWrite), -1));
-    }
-Result Mpu6500::begin() {
+Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress){
     i2c_master_bus_config i2c_mst_config = {
     .clk_source = I2C_CLK_SRC_DEFAULT,
     .i2c_port = I2C_PORT,
@@ -41,10 +25,28 @@ Result Mpu6500::begin() {
     };
 
     ESP_ERROR_CHECK(i2c_master_bus_add_device(i2cBusHandle, &i2c_dev_config, &mpuDevHandle));
-    Result tempResult = beginWrite(WHO_AM_I_REGISTER);
+    
+}
+uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress) {
+    uint8_t registerValue;
+    ESP_ERROR_CHECK(i2c_master_transmit_receive(mpuDevHandle, &registerAddress, sizeof(registerAddress), &registerValue, 1, -1));
+    return registerValue;
+}
+void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
+                    uint8_t registerValue, uint8_t value,
+                    uint8_t mask) {
+        uint8_t writeValue = (registerValue & ~mask) | value && mask;
+        uint8_t dataWrite[] = {
+                                registerAddress,
+                                writeValue
+        };
+        ESP_ERROR_CHECK(i2c_master_transmit(mpuDevHandle, dataWrite, sizeof(dataWrite), -1));
+    }
+Result Mpu6500::begin() {
+
+    Result tempResult = read(mpuDevHandle, WHO_AM_I_REGISTER);
     if (tempResult == Result::SUCCESS) {
-        std::optional<int> tempRead = read();
-        if (tempRead) {
+        uint8_t tempRead = read(mpuDevHandle, WHO_AM_I_REGISTER);
             if (tempRead == WHO_AM_I_VALUE) {
                 isMpuReady = true;
                 firstLog.Log("Successful", Severity::INFO);
@@ -54,13 +56,6 @@ Result Mpu6500::begin() {
                 firstLog.Log("Invalid WHO_AM_I value", Severity::ERROR);
                 return Result::INVALID_REG_VALUE;
             }
-        } else {
-            isMpuReady = false;
-            firstLog.Log("Number of bytes read from begin method does not "
-                         "match the requested amount",
-                         Severity::ERROR);
-            return Result::INVALID_REG_LENGTH;
-        }
     } else if (tempResult == Result::TOO_MANY_BYTES) {
         isMpuReady = false;
         firstLog.Log("Data is too long", Severity::ERROR);
