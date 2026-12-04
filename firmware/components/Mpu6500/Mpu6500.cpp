@@ -6,7 +6,7 @@
 #include <optional>
 Mpu6500::Mpu6500(TwoWire& tw) : MpuWire(tw){};
 Logger firstLog;
-Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress){
+Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle){
     i2c_master_bus_config i2c_mst_config = {
     .clk_source = I2C_CLK_SRC_DEFAULT,
     .i2c_port = I2C_PORT,
@@ -57,7 +57,7 @@ void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddres
     }
 Result Mpu6500::begin() {
 
-    Result tempResult = read(mpuDevHandle, WHO_AM_I_REGISTER);
+    Result tempResult = beginWrite(i2cBusHandle, mpuDevHandle);
     if (tempResult == Result::SUCCESS) {
         uint8_t tempRead = read(mpuDevHandle, WHO_AM_I_REGISTER);
             if (tempRead == WHO_AM_I_VALUE) {
@@ -69,26 +69,26 @@ Result Mpu6500::begin() {
                 firstLog.Log("Invalid WHO_AM_I value", Severity::ERROR);
                 return Result::INVALID_REG_VALUE;
             }
-    } else if (tempResult == Result::TOO_MANY_BYTES) {
+    } else if (tempResult == Result::INVALID_ARG_BUS) {
         isMpuReady = false;
         firstLog.Log("Data is too long", Severity::ERROR);
-        return Result::TOO_MANY_BYTES;
-    } else if (tempResult == Result::INVALID_SENSOR) {
+        return tempResult;
+    } else if (tempResult == Result::NO_MEM_BUS) {
         isMpuReady = false;
         firstLog.Log("Invalid device address", Severity::ERROR);
-        return Result::INVALID_SENSOR;
+        return tempResult;
     } else if (tempResult == Result::INVALID_REG) {
         isMpuReady = false;
         firstLog.Log("Invalid register address", Severity::ERROR);
-        return Result::INVALID_REG;
+        return tempResult;
     } else if (tempResult == Result::ERROR) {
         isMpuReady = false;
         firstLog.Log("Unrecognized error", Severity::ERROR);
-        return Result::ERROR;
+        return tempResult;
     } else if (tempResult == Result::TIMEOUT) {
         isMpuReady = false;
         firstLog.Log("Timeout", Severity::ERROR);
-        return Result::TIMEOUT;
+        return tempResult;
     } else {
         isMpuReady = false;
         firstLog.Log("non-existing return type, check current endTransmission "
