@@ -6,14 +6,14 @@
 #include <optional>
 enum class Result {
     SUCCESS,
-    INVALID_REG,
-    TOO_MANY_BYTES,
-    INVALID_SENSOR,
-    INVALID_REG_VALUE,
-    TIMEOUT,
-    NULL_RETURN_TYPE,
-    INVALID_REG_LENGTH,
-    ERROR
+    INVALID_ARG_BUS,
+    NO_MEM_BUS,
+    ERR_NO_BUS,
+    INVALID_ARG_DEV,
+    NO_MEM_DEV,
+    INVALID_RESPONSE_REG,
+    INVALID_ARG_REG,
+    TIMOUT_REG
 };
 
 struct AccelerometerReading {

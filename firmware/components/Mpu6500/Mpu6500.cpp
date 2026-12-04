@@ -16,7 +16,14 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_
     .flags.enable_internal_pullup = false,
     };
 
-    ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_mst_config, &i2cBusHandle));
+    esp_err_t errKey = i2c_new_master_bus(&i2c_mst_config, &i2cBusHandle);
+    if(errKey == ESP_ERR_INVALID_ARG){
+        return Result::INVALID_ARG_BUS;
+    }else if(errKey == ESP_ERR_NO_MEM){
+        return Result::NO_MEM_BUS;
+    }else if(errKey == ESP_ERR_NOT_FOUND){
+        return Result::ERR_NO_BUS;
+    }
 
     i2c_device_config_t i2c_dev_config = {
     .dev_addr_length = I2C_ADDR_BIT_LEN_7,
@@ -24,8 +31,14 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_
     .scl_speed_hz = MPU_SCL_SPEED,
     };
 
-    ESP_ERROR_CHECK(i2c_master_bus_add_device(i2cBusHandle, &i2c_dev_config, &mpuDevHandle));
-    
+    errKey = i2c_master_bus_add_device(i2cBusHandle, &i2c_dev_config, &mpuDevHandle);
+    if(errKey == ESP_OK){
+        return Result::SUCCESS;
+    }else if(errKey == ESP_ERR_INVALID_ARG){
+        return Result::INVALID_ARG_DEV;
+    }else if(errKey == ESP_ERR_NO_MEM){
+        return Result::NO_MEM_DEV;
+    }
 }
 uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress) {
     uint8_t registerValue;
