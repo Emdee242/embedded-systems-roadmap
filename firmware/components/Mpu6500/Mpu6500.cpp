@@ -1,9 +1,9 @@
 #include "include/Mpu6500.h"
 #include <stdio.h>
-#include "driver/i2c_master.h"
-#include "esp_log.h"
 #include <cstdint>
 #include <optional>
+#include "driver/i2c_master.h"
+#include "esp_log.h"
 Mpu6500::Mpu6500(TwoWire& tw) : MpuWire(tw){};
 Logger firstLog;
 Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle){
@@ -60,41 +60,68 @@ Result Mpu6500::begin() {
     Result tempResult = beginWrite(i2cBusHandle, mpuDevHandle);
     if (tempResult == Result::SUCCESS) {
         uint8_t tempRead = read(mpuDevHandle, WHO_AM_I_REGISTER);
+        esp_err_t whoCheck = i2c_master_transmit_receive(mpuDevHandle, &WHO_AM_I_REGISTER, sizeof(WHO_AM_I_REGISTER), &tempRead, 1, -1);
+        if(whoCheck == ESP_OK){
             if (tempRead == WHO_AM_I_VALUE) {
                 isMpuReady = true;
-                firstLog.Log("Successful", Severity::INFO);
+                ESP_LOGI(TAG, "Successful");
                 return Result::SUCCESS;
             } else {
                 isMpuReady = false;
-                firstLog.Log("Invalid WHO_AM_I value", Severity::ERROR);
+                ESP_LOGE(TAG, "Invalid WHO_AM_I value");
                 return Result::INVALID_REG_VALUE;
             }
+        } else if(whoCheck == ESP_ERR_INVALID_RESPONSE){
+            isMpuReady = false;
+            ESP_LOGE(TAG, "NACK response, WHO_AM_I read failed (check physical wiring and pin configuration)");
+            return Result::INVALID_RESPONSE_REG;
+        } else if(whoCheck == ESP_ERR_INVALID_ARG){
+            isMpuReady = false;
+            ESP_LOGE(TAG, "Invalid argument, WHO_AM_I read failed");
+            return Result::INVALID_ARG_REG;
+        } else if(whoCheck == ESP_ERR_TIMEOUT){
+            isMpuReady = false;
+            ESP_LOGE(TAG, "Timeout, WHO_AM_I read failed (check SDA and SCL pins and the physical wiring)");
+            return Result::TIMOUT_REG;
+        }
     } else if (tempResult == Result::INVALID_ARG_BUS) {
         isMpuReady = false;
-        firstLog.Log("Data is too long", Severity::ERROR);
+        ESP_LOGE(TAG, "Invalid argument, bus initialization failed");
         return tempResult;
     } else if (tempResult == Result::NO_MEM_BUS) {
         isMpuReady = false;
-        firstLog.Log("Invalid device address", Severity::ERROR);
+        ESP_LOGE(TAG, "No memory, bus initialization failed");
         return tempResult;
-    } else if (tempResult == Result::INVALID_REG) {
+    } else if (tempResult == Result::ERR_NO_BUS) {
         isMpuReady = false;
+        ESP_LOGE(TAG, "No available bus in the MPU sensor");
         firstLog.Log("Invalid register address", Severity::ERROR);
         return tempResult;
-    } else if (tempResult == Result::ERROR) {
+    } else if (tempResult == Result::INVALID_ARG_DEV) {
         isMpuReady = false;
+        ESP_LOGE(TAG, "Invalid argument, device initialization failed");
         firstLog.Log("Unrecognized error", Severity::ERROR);
         return tempResult;
-    } else if (tempResult == Result::TIMEOUT) {
+    } else if (tempResult == Result::NO_MEM_DEV) {
         isMpuReady = false;
+        ESP_LOGE(TAG, "No memory, device initialization failed");
         firstLog.Log("Timeout", Severity::ERROR);
         return tempResult;
-    } else {
+    } else if(tempResult == Result::INVALID_RESPONSE_REG){
         isMpuReady = false;
+        ESP_LOGE(TAG, "No memory, bus initialization failed");
         firstLog.Log("non-existing return type, check current endTransmission "
                      "documentation and hardware wiring",
                      Severity::ERROR);
         return Result::NULL_RETURN_TYPE;
+    } else if(tempResult == Result::INVALID_ARG_REG){
+        isMpuReady = false;
+        firstLog.Log("Timeout", Severity::ERROR);
+        return tempResult;
+    } else if(tempResult == Result::TIMEOUT_REG){
+        isMpuReady = false;
+        firstLog.Log("Timeout", Severity::ERROR);
+        return tempResult;
     }
 }
 Result Mpu6500::sleep(bool x) {

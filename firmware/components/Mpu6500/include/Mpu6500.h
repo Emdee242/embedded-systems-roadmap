@@ -13,7 +13,8 @@ enum class Result {
     NO_MEM_DEV,
     INVALID_RESPONSE_REG,
     INVALID_ARG_REG,
-    TIMOUT_REG
+    TIMOUT_REG,
+    INVALID_REG_VALUE
 };
 
 struct AccelerometerReading {
@@ -54,7 +55,7 @@ class Mpu6500 {
   private:
   // Registers
     static constexpr uint8_t POWER_MANAGEMENT_REGISTER = 0x6B;
-    static constexpr uint8_t MPU_ADDRESS = 0x68;
+     uint8_t MPU_ADDRESS = 0x68;
     static constexpr uint8_t SIGNAL_PATH_RESET_ADDRESS = 0x68;
     static constexpr uint8_t USER_CONTROL_ADDRESS = 0x6A;
     static constexpr uint8_t ACCEL_CONFIG_ADDRESS = 0x1C;
@@ -73,19 +74,16 @@ class Mpu6500 {
     i2c_master_bus_handle_t i2cBusHandle;
     i2c_master_dev_handle_t mpuDevHandle;
 
-    static constexpr char *TAG = "MPU DRIVER";
+    static const char *TAG = "MPU DRIVER";
     float accelConfigRate = 16384;
     float gyroConfigRate = 131;
     bool isMpuReady = false;
-    TwoWire& MpuWire;
     Result beginWrite(uint8_t registerAddress);
     std::optional<uint8_t> read();
     void write(uint8_t registerAddress, std::optional<uint8_t> registerValue,
                uint8_t value, uint8_t mask);
 
   public:
-    explicit Mpu6500(TwoWire& tw);
-    Logger firstLog;
     Result begin();
     void setMpuAddress(uint8_t x) { MPU_ADDRESS = x; }
     Result sleep(bool x);
