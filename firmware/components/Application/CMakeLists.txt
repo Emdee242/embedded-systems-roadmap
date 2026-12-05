@@ -3,4 +3,5 @@ idf_component_register( SRCS "src/Application.cpp"
                              "src/tasks/ProcessTask.h"
                              "src/tasks/SensorTask.cpp"
                              "src/tasks/SensorTask.h"
-                        INCLUDE_DIRS "include")
+                        INCLUDE_DIRS "include"
+                        PRIV_REQUIRES)
