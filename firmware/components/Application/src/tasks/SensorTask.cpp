@@ -1,8 +1,7 @@
 #include "SensorTask.h"
-#include "../../drivers/Mpu6500.h"
-#include "../../core/CircularBuffer.h"
-#include "../../core/Debouncer.h"
-#include <Arduino.h>
+#include "Mpu6500.h"
+#include "CircularBuffer.h"
+#include "Debouncer.h"
 #include <optional>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>

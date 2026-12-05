@@ -1,7 +1,6 @@
 #include "ProcessTask.h"
 #include "SensorTask.h"
-#include "../../drivers/Mpu6500.h"
-#include "../../core/Logger.h"
+#include "Mpu6500.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 void processTaskEntry(void *parameters){

@@ -1,12 +1,10 @@
 #ifndef SENSORTASK_H
 #define SENSORTASK_H
-#include "../../drivers/Mpu6500.h"
-#include "../../core/CircularBuffer.h"
-#include "../../core/Debouncer.h"
-#include "../../core/SoftwareTimer.h"
-#include "../../core/Logger.h"
-#include "../../drivers/Button.h"
-#include <Arduino.h>
+#include "Mpu6500.h"
+#include "CircularBuffer.h"
+#include "Debouncer.h"
+#include "SoftwareTimer.h"
+#include "Button.h"
 #include <optional>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
@@ -22,7 +20,7 @@ CurrentState state = CurrentState::IDLE;
 std::optional<AccelerometerReading> *Accelerometer;
 std::optional<GyroscopeReading> *Gyroscope;
 QueueHandle_t *sensorHandle;
-Logger *logger;
+static const constexpr char* TAG = "Sensor Task";
 };
 struct SensorVariables{
     float ax;
