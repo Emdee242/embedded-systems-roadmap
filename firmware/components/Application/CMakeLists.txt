@@ -8,4 +8,5 @@ idf_component_register( SRCS "src/Application.cpp"
                                       CircularBuffer
                                       Debouncer
                                       Mpu6500
-                                      SoftwareTimer)
+                                      SoftwareTimer
+                                      esp_driver_i2c)

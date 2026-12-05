@@ -1,5 +1,6 @@
 #include "ProcessTask.h"
 #include "SensorTask.h"
+#include <stdio.h>
 #include "Mpu6500.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>

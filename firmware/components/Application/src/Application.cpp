@@ -1,11 +1,12 @@
 #include "Application.h"
+#include <stdio.h>
+#include "tasks/ProcessTask.h"
+#include "tasks/SensorTask.h"
 #include "CircularBuffer.h"
 #include "Debouncer.h"
 #include "SoftwareTimer.h"
 #include "Button.h"
 #include "Mpu6500.h"
-#include "tasks/ProcessTask.h"
-#include "tasks/SensorTask.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>

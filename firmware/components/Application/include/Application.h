@@ -1,13 +1,15 @@
 #ifndef APPLICATION_H
 #define APPLICATION_H
+#include "src/tasks/ProcessTask.h"
+#include "src/tasks/SensorTask.h"
+#include "driver/i2c_master.h"
 #include "CircularBuffer.h"
 #include "Debouncer.h"
 #include "SoftwareTimer.h"
 #include "Button.h"
 #include "Mpu6500.h"
-#include "src/tasks/ProcessTask.h"
-#include "src/tasks/SensorTask.h"
 #include <optional>
+#include "driver/i2c_master.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 class Application {
