@@ -68,3 +68,28 @@ So i got done with that one.
 
 Questions:
 None.
+
+
+
+
+
+
+
+
+Basic CMake Understanding and Component Porting
+What I Was Confused About:
+Restructuring the fundamental beginWrite, write and read functions in my mpu driver was a pain, because the beginWrite fundamentally relied on arduinos beginWrite Wire function, i had to completely change it. Which made me completely restructure the read and write functions implemented in each function in driver because they each rely on it.
+I cut down a lot of if functions, entirely removed my own logger and swapped it for the esp specific logger (cuz its just better lol). It made me slightly confused on how i should also restructure my enum class that is directly used in these logger functions.
+
+Enlightenment:
+This task is dedicated to specifically porting the entire list of my components to the esp idf environment...
+It involved me learning SEVERAL esp apis. Including gpio, i2c, timers etc.
+I reconfigured a lot of things;
+The whole week of trying to port was me going from vs code, to espressif documentation, to youtube.
+I now see how much of the structure i made in the first place relied on arduino ide. I had to resturcture entire files. Some erase their concept entirely (for example, the beginWrite api in arduino ide. Or the begin mpu checks using arduino api)
+I learnt about several types; namely gpio_num_t, i2c_port_num_t, bus handle data types, device handle data types, etc.
+The fundamental internal calculation that goes on in the sensor, as well as specifically register configuration are the same. So it was not a complete change of the mpu driver. It was almost so though.
+I'm plenty happy that i decided to separate the read and write operations when i spotted that redundancy. It would have been an extreme pain restructuring if i didn't do that.
+
+Questions:
+None.
