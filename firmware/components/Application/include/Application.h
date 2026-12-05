@@ -1,14 +1,12 @@
 #ifndef APPLICATION_H
 #define APPLICATION_H
-#include "../core/CircularBuffer.h"
-#include "../core/Debouncer.h"
-#include "../core/SoftwareTimer.h"
-#include "../drivers/Button.h"
-#include "../drivers/Mpu6500.h"
-#include "tasks/ProcessTask.h"
-#include "tasks/SensorTask.h"
-#include "../core/Logger.h"
-#include <Wire.h>
+#include "CircularBuffer.h"
+#include "Debouncer.h"
+#include "SoftwareTimer.h"
+#include "Button.h"
+#include "Mpu6500.h"
+#include "src/tasks/ProcessTask.h"
+#include "src/tasks/SensorTask.h"
 #include <optional>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
@@ -19,14 +17,14 @@ class Application {
     Debouncer CoreDebouncer{CoreButton};
     CircularBuffer AccelBuffer;
     CircularBuffer GyroBuffer;
-    Mpu6500 CoreMPU{Wire};
+    Mpu6500 CoreMPU;
     SoftwareTimer CoreTimer;
     std::optional<AccelerometerReading> Accelerometer;
     std::optional<GyroscopeReading> Gyroscope;
     SensorTaskParam CoreTaskParam{};
     ProcessTaskParam CorePTaskParam{};
     QueueHandle_t startQueue;
-    Logger CoreLogger;
+    static constexpr const TAG = "App Task";
     unsigned long readInterval = 1000;
   public:
     void start();
