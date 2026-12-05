@@ -607,3 +607,11 @@ It just prints a Hello World string in 1000 millisecond succession.
 
 **Known Limitations** Its an experiment. And my knowledge remains largely incomplete yet.
 
+---
+
+## Day 2 - Components, Logging & configuration
+**What it is** Porting one project from Arduino IDE to the ESP IDF, adding logging and configuring its CMake file.
+
+**Reality** I chose the circular buffer due to its ease of porting. The task was of several steps; Check circular buffer for arduino dependent functions and its general structure, read related esp idf documentation, create buffer folder as well as include directory (where the header will reside), Configure its CMake file, Copy contents from arduino directory into respective ESP-IDF directories, remove arduino based functions (if any) and configure to be ESP IDF intensive.
+
+**Known Limitations** None.
