@@ -13,7 +13,7 @@ enum class Result {
     NO_MEM_DEV,
     INVALID_RESPONSE_REG,
     INVALID_ARG_REG,
-    TIMOUT_REG,
+    TIMEOUT_REG,
     INVALID_REG_VALUE
 };
 
