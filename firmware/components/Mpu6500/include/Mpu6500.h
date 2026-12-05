@@ -86,7 +86,7 @@ class Mpu6500 {
                     uint8_t mask);
 
   public:
-    Result begin();
+    Result begin(i2c_master_bus_handle_t i2cBeginBusHandle, i2c_master_dev_handle_t mpuBeginDevHandle);
     void setMpuAddress(uint8_t x) { MPU_ADDRESS = x; }
     Result sleep(bool x);
     Result cycle(bool x);

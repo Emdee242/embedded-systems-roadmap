@@ -13,7 +13,7 @@ void Application::start() {
     CoreButton.begin();
     CoreTimer.reset();
     CoreTimer.setTimer(readInterval);
-    CoreMPU.begin();
+    CoreMPU.begin(i2cAppBusHandle, mpuAppDevHandle);
     CoreMPU.sleep(0);
     CoreMPU.cycle(0);
     CoreMPU.configAccel(0, 0);

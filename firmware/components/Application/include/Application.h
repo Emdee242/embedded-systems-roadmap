@@ -25,6 +25,8 @@ class Application {
     ProcessTaskParam CorePTaskParam{};
     QueueHandle_t startQueue;
     static constexpr const TAG = "App Task";
+    i2c_master_bus_handle_t i2cAppBusHandle;
+    i2c_master_dev_handle_t mpuAppDevHandle;
     unsigned long readInterval = 1000;
   public:
     void start();
