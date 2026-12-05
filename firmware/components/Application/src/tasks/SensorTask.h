@@ -20,7 +20,6 @@ CurrentState state = CurrentState::IDLE;
 std::optional<AccelerometerReading> *Accelerometer;
 std::optional<GyroscopeReading> *Gyroscope;
 QueueHandle_t *sensorHandle;
-static const constexpr char* TAG = "Sensor Task";
 };
 struct SensorVariables{
     float ax;
