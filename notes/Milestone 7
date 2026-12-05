@@ -44,3 +44,27 @@ Then... I could finally run my hello world project.
 
 Questions:
 Now that i have ESP_LOG, what is the purpose of my actual Logger? They seem to have the same functionality.. (esp can do all that logger can do i mean. not the reverse). should i delete the logger entirely? or should i wrap my former arduino print apis in the log functions? since current functions rely on it? This is a design decision i am yet to make.
+
+
+
+
+
+
+
+
+
+Components, Logging and Configuration
+What I Was Confused About:
+The esp idf documentation is very difficult to get used to and utilize as someone not used to using it.
+Even without going intensively and extensively on the arduino to esp porting here, I still started to grasp the difference between both environments..
+As well as the structural and contextual changes that will come with it.
+
+Enlightenment:
+This task was dedicated into creating a component, logging and cnofiguring its CMake file.. I am getting first hand experience on how it is working in the environment.
+The first step was making a component of course, and.... I chose the circular buffer first because of how seperated it is from the entire arduino ecosystem. Making it the easiest to port.
+Nevertheless, I got a quick understanding of the general steps to take when porting the component;
+Creating the folder, adding the cpp file and the include directory, (which will contain the header), as well as the idf_component_register api and its variables depending on context.
+So i got done with that one.
+
+Questions:
+None.
