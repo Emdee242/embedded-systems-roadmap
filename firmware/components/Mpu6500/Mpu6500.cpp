@@ -5,14 +5,13 @@
 #include "driver/i2c_master.h"
 #include "esp_log.h"
 Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle){
-    i2c_master_bus_config i2c_mst_config = {
-    .clk_source = I2C_CLK_SRC_DEFAULT,
-    .i2c_port = I2C_PORT,
-    .scl_io_num = I2C_SCL_PIN,
-    .sda_io_num = I2C_SDA_PIN,
-    .glitch_ignore_cnt = I2C_GLITCH_IGNORE_CNT,
-    .flags.enable_internal_pullup = false,
-    };
+    i2c_master_bus_config_t i2c_mst_config = {};
+    i2c_mst_config.clk_source = I2C_CLK_SRC_DEFAULT;
+    i2c_mst_config.i2c_port = I2C_PORT;
+    i2c_mst_config.scl_io_num = I2C_SCL_PIN;
+    i2c_mst_config.sda_io_num = I2C_SDA_PIN;
+    i2c_mst_config.glitch_ignore_cnt = I2C_GLITCH_IGNORE_CNT;
+    i2c_mst_config.flags.enable_internal_pullup = false;
 
     esp_err_t errKey = i2c_new_master_bus(&i2c_mst_config, &i2cBusHandle);
     if(errKey == ESP_ERR_INVALID_ARG){
@@ -23,11 +22,10 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_
         return Result::ERR_NO_BUS;
     }
 
-    i2c_device_config_t i2c_dev_config = {
-    .dev_addr_length = I2C_ADDR_BIT_LEN_7,
-    .device_address = MPU_ADDRESS,
-    .scl_speed_hz = MPU_SCL_SPEED,
-    };
+    i2c_device_config_t i2c_dev_config = {};
+    i2c_dev_config.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+    i2c_dev_config.device_address = MPU_ADDRESS;
+    i2c_dev_config.scl_speed_hz = MPU_SCL_SPEED;
 
     errKey = i2c_master_bus_add_device(i2cBusHandle, &i2c_dev_config, &mpuDevHandle);
     if(errKey == ESP_OK){
@@ -37,6 +35,7 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_
     }else if(errKey == ESP_ERR_NO_MEM){
         return Result::NO_MEM_DEV;
     }
+    return Result::INVALID_INIT;
 }
 uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress) {
     uint8_t registerValue;
@@ -103,6 +102,9 @@ Result Mpu6500::begin() {
         ESP_LOGE(TAG, "No memory, device initialization failed");
         return tempResult;
     }
+        isMpuReady = false;
+        ESP_LOGE(TAG, "Undefined behavior, device initialization failed");
+        return tempResult;
 }
 Result Mpu6500::sleep(bool x) {
     if (isMpuReady) {

@@ -14,7 +14,8 @@ enum class Result {
     INVALID_RESPONSE_REG,
     INVALID_ARG_REG,
     TIMEOUT_REG,
-    INVALID_REG_VALUE
+    INVALID_REG_VALUE,
+    INVALID_INIT
 };
 
 struct AccelerometerReading {
@@ -67,21 +68,22 @@ class Mpu6500 {
 
    // Configuration Parameters 
     static constexpr i2c_port_num_t I2C_PORT = 0;
-    static constexpr gpio_num_t I2C_SDA_PIN = 8;
-    static constexpr gpio_num_t I2C_SCL_PIN = 9;
+    static constexpr gpio_num_t I2C_SDA_PIN = GPIO_NUM_8;
+    static constexpr gpio_num_t I2C_SCL_PIN = GPIO_NUM_9;
     static constexpr uint8_t I2C_GLITCH_IGNORE_CNT = 7;
     static constexpr uint32_t MPU_SCL_SPEED = 100000;
     i2c_master_bus_handle_t i2cBusHandle;
     i2c_master_dev_handle_t mpuDevHandle;
 
-    static const char *TAG = "MPU DRIVER";
+    static constexpr const char *TAG = "MPU DRIVER";
     float accelConfigRate = 16384;
     float gyroConfigRate = 131;
     bool isMpuReady = false;
-    Result beginWrite(uint8_t registerAddress);
-    std::optional<uint8_t> read();
-    void write(uint8_t registerAddress, std::optional<uint8_t> registerValue,
-               uint8_t value, uint8_t mask);
+    Result beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle);
+    uint8_t read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress);
+    void write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
+                    uint8_t registerValue, uint8_t value,
+                    uint8_t mask);
 
   public:
     Result begin();
