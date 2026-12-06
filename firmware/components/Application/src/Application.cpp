@@ -7,6 +7,7 @@
 #include "SoftwareTimer.h"
 #include "Button.h"
 #include "Mpu6500.h"
+#include "esp_log.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>

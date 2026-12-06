@@ -2,6 +2,7 @@
 #include "SensorTask.h"
 #include <stdio.h>
 #include "Mpu6500.h"
+#include "esp_log.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 void processTaskEntry(void *parameters){
@@ -11,18 +12,19 @@ void processTaskEntry(void *parameters){
 for(;;){
     if(xQueueReceive(*ProcessHandle->processHandle, &ProcessedMessage, pdMS_TO_TICKS(30)) == pdPASS){
         if(ProcessedMessage.QueueMessage == CurrentState::ACTIVE){
-                ESP_LOGI(TAG, "Accelerometer:       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.ax);
-                ESP_LOGI(TAG, "       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.ay);
-                ESP_LOGI(TAG, "       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.az);
-                ESP_LOGI(TAG, "Gyroscope:       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.gx);
-                ESP_LOGI(TAG, "       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.gy);
-                ESP_LOGI(TAG, "       ");
-                ESP_LOGI(TAG, ProcessedMessage.QueueVariables.gz);
+                ESP_LOGI(
+                    TAG,
+                    "Accelerometer:        X=%.4f       Y=%.4f       Z=%.4f",
+                    ProcessedMessage.QueueVariables.ax,
+                    ProcessedMessage.QueueVariables.ay,
+                    ProcessedMessage.QueueVariables.az);
+                    
+                ESP_LOGI(
+                    TAG,
+                     "Gyroscope:        X=%.4f       Y=%.4f       Z=%.4f",
+                    ProcessedMessage.QueueVariables.gx,
+                    ProcessedMessage.QueueVariables.gy,
+                    ProcessedMessage.QueueVariables.gz);
             }else{
             ESP_LOGI(TAG, "----------------------");
             }

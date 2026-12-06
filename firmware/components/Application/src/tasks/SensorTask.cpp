@@ -3,6 +3,7 @@
 #include "Mpu6500.h"
 #include "CircularBuffer.h"
 #include "Debouncer.h"
+#include "esp_log.h"
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>

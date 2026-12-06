@@ -1,7 +1,7 @@
 #ifndef APPLICATION_H
 #define APPLICATION_H
-#include "src/tasks/ProcessTask.h"
-#include "src/tasks/SensorTask.h"
+#include "../src/tasks/ProcessTask.h"
+#include "../src/tasks/SensorTask.h"
 #include "driver/i2c_master.h"
 #include "CircularBuffer.h"
 #include "Debouncer.h"
@@ -26,7 +26,7 @@ class Application {
     SensorTaskParam CoreTaskParam{};
     ProcessTaskParam CorePTaskParam{};
     QueueHandle_t startQueue;
-    static constexpr const TAG = "App Task";
+    static constexpr const char* TAG = "App Task";
     i2c_master_bus_handle_t i2cAppBusHandle;
     i2c_master_dev_handle_t mpuAppDevHandle;
     unsigned long readInterval = 1000;
