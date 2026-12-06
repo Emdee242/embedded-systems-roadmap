@@ -1,6 +1,7 @@
 #include <stdio.h>
-
-void app_main(void)
+#include "Application.h"
+extern "C" void app_main(void)
 {
-
+Application MainApplication;
+MainApplication.start();
 }

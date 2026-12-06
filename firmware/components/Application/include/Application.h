@@ -32,6 +32,5 @@ class Application {
     unsigned long readInterval = 1000;
   public:
     void start();
-    void update();
 };
 #endif
