@@ -1,4 +1,4 @@
-# Application/
+# Components/
 
 ---
 
@@ -20,11 +20,12 @@ Implementation of the application-level freeRTOS tasks
 **Usage**
 
 ```cpp
+
+extern "C" void app_main(void)
+{
 Application MainApplication;
-
-void setup() { MainApplication.start(); }
-
-void loop() {}
+MainApplication.start();
+}
 ```
 
 **Known limitations:** No instantaneous change in serial output when hardware change is detected (1 second maximum buffer between input and output). This is due to the 1000 millisecond delay between each task.
@@ -49,9 +50,10 @@ A freeRTOS task function that reads the sensor values during button press sends 
 **Usage**
 ```cpp
 
-void setup(){   xTaskCreate(sensorTaskEntry, "sensor task", 4096, &CoreTaskParam, 1, nullptr); }
-
-void loop(){}
+extern "C" void app_main(void)
+{
+xTaskCreate(sensorTaskEntry, "sensor task", 4096, &CoreTaskParam, 1, nullptr);
+}
 ```
 
 **Known limitations:** During the short 1000 millisecond intervals, the task enters a blocked state and does not execute any physical change until it enters the active change (after the 1000 millisecond interval).
@@ -73,9 +75,10 @@ A freeRTOS task function that sends the sensor readings sent by the `sensorTask`
 **Usage**
 ```cpp
 
-void setup(){    xTaskCreate(processTaskEntry, "process task", 4096, &startQueue, 1, nullptr);}
-
-void loop(){}
+extern "C" void app_main(void)
+{
+ xTaskCreate(processTaskEntry, "process task", 4096, &startQueue, 1, nullptr);
+}
 ```
 
 **Known limitations:** The 1000 millisecond interval in sensorTask is also reflected here. This means the output has a 1000 millisecond buffer during short intervals.
@@ -102,18 +105,17 @@ A class that wraps `digitalWrite()` so an LED's pin lives as a private member in
 **Usage**
 
 ```cpp
+
+extern "C" void app_main(void)
+{
 Led led1(7);
-
-void setup() {
-  led1.begin();
-}
-
-void loop() { 
-  // put your main code here, to run repeatedly:
+led1.begin();
+while(1){
 led1.on();
-delay(500);
+vTaskDelay(pdMS_TO_TICKS( 500 ));
 led1.off();
-delay(500);
+vTaskDelay(pdMS_TO_TICKS( 500 ));
+}
 }
 ```
 
@@ -134,15 +136,13 @@ Same idea as the LED driver, but for reading a button instead of writing to an L
 **Usage**
 
 ```cpp
+extern "C" void app_main(void)
+{
 Button Button1(7);
-
-void setup() {
-  Serial.begin(9600);
-  Button1.begin();
-}
-
-void loop() {
+Button1.begin();
+while(1){
   Serial.print(Button1.readPin());
+}
 }
 ```
 
@@ -174,9 +174,11 @@ A driver (class) that abstracts initialization of mpu6500 sensor. Utilizes 'Acce
 **Usage**
 
 ```cpp
-MPU6500 FirstMPU(Wire);
-std::optional<AccelerometerReading> Accelerometer;
-std::optional<GyroscopeReading> Gyroscope;
+extern "C" void app_main(void)
+{
+MPU6500 FirstMPU;
+AccelerometerReading Accelerometer;
+GyroscopeReading Gyroscope;
 int16_t ax;
 int16_t ay;
 int16_t az;
@@ -184,19 +186,14 @@ int16_t gx;
 int16_t gy;
 int16_t gz;
 
-void setup() {
-  FirstMPU.firstLog.setLimit(Severity::INFO);
-  Wire.begin();
-  Serial.begin(9600);
-  FirstMPU.begin();
-  FirstMPU.sleep(0);
-  FirstMPU.cycle(0);
-  FirstMPU.configAccel(0, 0);
-  FirstMPU.configGyro(0, 0);
-}
+FirstMPU.begin();
+FirstMPU.sleep(0);
+FirstMPU.cycle(0);
+FirstMPU.configAccel(0, 0);
+FirstMPU.configGyro(0, 0);
 
-void loop() {
-  if (Accelerometer = FirstMPU.measureAccel(); Accelerometer) {
+while(1) {
+    FirstMPU.measureAccel();
     Accelerometer->get(ax, ay, az);
     Serial.print("Accelerometer:       ");
     Serial.print(static_cast<double>(ax) / 16324);
@@ -204,8 +201,8 @@ void loop() {
     Serial.print(static_cast<double>(ay) / 16324);
     Serial.print("       ");
     Serial.println(static_cast<double>(az) / 16324);
-  }
-  if (Gyroscope = FirstMPU.measureGyro(); Gyroscope) {
+
+    FirstMPU.measureGyro();
     Gyroscope->get(gx, gy, gz);
     Serial.print("Gyroscope:           ");
     Serial.print((static_cast<double>(gx) / 131) + 1.9);
@@ -218,10 +215,6 @@ void loop() {
 ```
 
 **Known limitations:** The driver currently only contains initializer methods. There is currently too much if-else statements in the code.
-
----
-
-# core/
 
 ---
 
@@ -239,11 +232,13 @@ A fixed-size array (1024 slots) that wraps around using `head`/`tail` indices an
 **Usage**
 
 ```cpp
+extern "C" void app_main(void)
+{
 CircularBuffer Buffer1;
-
-void loop() {
+while(1){
   Buffer1.write(42);
   int value = Buffer1.read();
+}
 }
 ```
 
@@ -264,59 +259,21 @@ Takes a noisy raw button signal and outputs a single stable state, using `millis
 **Usage**
 
 ```cpp
+extern "C" void app_main(void)
+{
 Button Button1(7);
 Debouncer Debouncer1(Button1);
-void setup(){
-Serial.begin(9600);
 Button1.begin();
-}
-void loop(){
+while(1){
 Debouncer1.update();
 if(Debouncer1.fall()){
-  Serial.println(1);
+  printf(1);
+}
 }
 }
 ```
 
 **Known limitations:** The 50ms debounce window is hardcoded inside the class — not configurable through the constructor, so every Debouncer instance is stuck with the same bounce time regardless of the actual switch being used. `fall()` only detects a falling edge; there's no equivalent `rise()` for the opposite transition. Debouncer takes its Button by reference, so it's tightly coupled to a specific Button instance for its whole lifetime.
-
----
-
-## Logger
-
-**What it is:**
-A Log function that reports the current hardware state and uses an enum class to denote the severity of the message.
-
-**Severity:** 
-Defines the severity levels for log messages.
-
-```cpp
-enum class Severity {
-    INFO,
-    WARN,
-    ERROR
-};
-```
-
-**Public API**
-
-- `Log(const char* message, Severity Level)` — displays the inputted string message as well as severity level.
-- `setLimit(Severity Level)` — configures the severity of messages that should be viewed.
-
-**Usage**
-
-```cpp
-Logger testLog;
-void setup(){
-pinMode(7, INPUT);
-testLog.setLimit(Severity::INFO);
-}
-void loop(){
-if(digitalRead(7) == HIGH){
-testLog.Log("Sensor noise detected", Severity::WARN);
-```
-
-**Known limitations:** The output of Log is not being stored. 
 
 ---
 
@@ -334,18 +291,18 @@ A reusable, non-blocking "has N milliseconds passed?" class — the generalized 
 **Usage**
 
 ```cpp
+extern "C" void app_main(void)
+{
 const unsigned long specificTimer = 1000;
 Timer sensorTimer;
-
-void setup(){
-Serial.begin(9600);
+const unsigned long specificTimer = 1000;
+Timer sensorTimer;
 sensorTimer.setTimer(specificTimer);
 sensorTimer.reset();
-}
-
-void loop(){
+while(1){
 if(sensorTimer.intervalPassed()){
-  Serial.println(1);
+  printf(1);
+}
 }
 }
 ```
