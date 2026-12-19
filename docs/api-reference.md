@@ -157,9 +157,9 @@ A driver (class) that abstracts initialization of mpu6500 sensor. Utilizes 'Acce
 
 **Public API**
 
-- `AccelerometerReading.get(int16_t &x1, int16_t &y2, int16_t &z3)` — copies the values of the readings inside the accelerometer objects created into the variables provided.
-- `GyroscopeReading.get(int16_t &x1, int16_t &y2, int16_t &z3)` — copies the values of the readings inside the gyroscope objects created into the variables provided.
-- `begin()` — "claims" the bus and initializes the isReady variable using the WHO_AM_I register.
+- `AccelerometerReading.get(float& x1, float& y2, float& z3)` — copies the values of the readings inside the accelerometer objects created into the variables provided.
+- `GyroscopeReading.get(float& x1, float& y2, float& z3)` — copies the values of the readings inside the gyroscope objects created into the variables provided.
+- `begin(i2c_master_bus_handle_t i2cBeginBusHandle, i2c_master_dev_handle_t mpuBeginDevHandle)` — "claims" the bus and configures and initializes the device to the i2c communication protocol.
 - `sleep(bool x)` — configures the sleep bit in the POWER_MANAGEMENT register.
 - `cycle(bool x)` — configures the cycle bit in the POWER_MANAGEMENT register.
 - `generalReset(bool x)` — configures the SIG_COND_RESET bit in the USER_CONTROL register to reset the signal paths for all sensors in the MPU6500.
@@ -193,7 +193,7 @@ FirstMPU.configAccel(0, 0);
 FirstMPU.configGyro(0, 0);
 
 while(1) {
-    FirstMPU.measureAccel();
+  if (Accelerometer = FirstMPU.measureAccel(); Accelerometer) {
     Accelerometer->get(ax, ay, az);
     Serial.print("Accelerometer:       ");
     Serial.print(static_cast<double>(ax) / 16324);
@@ -201,8 +201,8 @@ while(1) {
     Serial.print(static_cast<double>(ay) / 16324);
     Serial.print("       ");
     Serial.println(static_cast<double>(az) / 16324);
-
-    FirstMPU.measureGyro();
+  }
+  if (Gyroscope = FirstMPU.measureGyro(); Gyroscope) {
     Gyroscope->get(gx, gy, gz);
     Serial.print("Gyroscope:           ");
     Serial.print((static_cast<double>(gx) / 131) + 1.9);
