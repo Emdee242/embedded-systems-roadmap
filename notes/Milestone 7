@@ -93,3 +93,27 @@ I'm plenty happy that i decided to separate the read and write operations when i
 
 Questions:
 None.
+
+
+
+
+
+
+
+
+
+
+Porting of Existing Firmware and Application Task
+What I Was Confused About:
+The first thing i was confused about was the structure i was going to configure my application. Because it involved more than one header and cpp file. it had the process task and sensor task. which were two intertwined processes. After some research on standard architectures for esp idf components with more than one source files, it was easy to understand the appropriate structure tho.
+After that was restructuring several things. Namely the logger i removed. This is because the ESP-IDF is so goated and feature extensive that it included several things that i before hand to hand craft in arduino ide.
+The last thing involved of course, cleaning up the include directories:
+Restructuring the include locations of several components with each other in application and each tasks,
+Adding or removing some header files from the arduino library and the c++ library. (also noticed some earlier redundancy so removed some headers overall).
+After that, i did the same for the CMake file's idf_component_register apis by including the necesssary components.
+
+Enlightenment:
+This task involved porting my overall application. So it involved testing how much i understood the underlying architecture of my application. As well as appreciating the choice of seperating responsibilities due to the ease of removing the logger architecture from the applications file entirely.
+
+Question:
+None.
