@@ -615,3 +615,12 @@ It just prints a Hello World string in 1000 millisecond succession.
 **Reality** I chose the circular buffer due to its ease of porting. The task was of several steps; Check circular buffer for arduino dependent functions and its general structure, read related esp idf documentation, create buffer folder as well as include directory (where the header will reside), Configure its CMake file, Copy contents from arduino directory into respective ESP-IDF directories, remove arduino based functions (if any) and configure to be ESP IDF intensive.
 
 **Known Limitations** None.
+
+---
+
+## Day 4 - Finish Porting Firmware
+**What it is** Reconfiguration of the entire Arduino Codebase to ESP-IDF dependent architecture.
+
+**Reality** I removed some pre-existing architecture and code due to the ESP-IDF already having those features. Some included my logger in both the mpu6500 driver and the application.
+
+**Known Limitation** None.
