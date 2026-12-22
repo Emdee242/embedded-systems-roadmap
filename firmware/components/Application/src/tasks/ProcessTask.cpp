@@ -14,7 +14,7 @@ for(;;){
         if(ProcessedMessage.QueueMessage == CurrentState::ACTIVE){
                 ESP_LOGI(
                     TAG,
-                    "Accelerometer: X=%.4f       Y=%.4f       Z=%.4f",
+                    "Accelerometer:    X=%.4f       Y=%.4f       Z=%.4f",
                     ProcessedMessage.QueueVariables.ax,
                     ProcessedMessage.QueueVariables.ay,
                     ProcessedMessage.QueueVariables.az);
