@@ -45,7 +45,7 @@ uint8_t Mpu6500::read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddr
 void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
                     uint8_t registerValue, uint8_t value,
                     uint8_t mask) {
-        uint8_t writeValue = (registerValue & ~mask) | value && mask;
+        uint8_t writeValue = (registerValue && ~mask) | value && mask;
         uint8_t dataWrite[] = {
                                 registerAddress,
                                 writeValue
@@ -184,10 +184,10 @@ Result Mpu6500::configAccel(bool x, bool y) {
         case (1):
             accelConfigRate = 8192;
             break;
-        case 3:
+        case (2):
             accelConfigRate = 4096;
             break;
-        case 4:
+        case (3):
             accelConfigRate = 2048;
             break;
         default:
@@ -215,10 +215,10 @@ Result Mpu6500::configGyro(bool x, bool y) {
         case (1):
             gyroConfigRate = 65.5;
             break;
-        case 3:
+        case (2):
             gyroConfigRate = 32.8;
             break;
-        case 4:
+        case (3):
             gyroConfigRate = 16.4;
             break;
         default:
