@@ -79,7 +79,7 @@ class Mpu6500 {
     float accelConfigRate = 16384;
     float gyroConfigRate = 131;
     bool isMpuReady = false;
-    Result beginWrite(i2c_master_bus_handle_t i2cBusHandle, i2c_master_dev_handle_t mpuDevHandle);
+    Result beginWrite(i2c_master_bus_handle_t &i2cBusHandle, i2c_master_dev_handle_t &mpuDevHandle);
     uint8_t read(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress);
     void write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddress,
                     uint8_t registerValue, uint8_t value,

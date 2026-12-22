@@ -4,7 +4,7 @@
 #include <optional>
 #include "driver/i2c_master.h"
 #include "esp_log.h"
-Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBeginHandle, i2c_master_dev_handle_t mpuDevHandle){
+Result Mpu6500::beginWrite(i2c_master_bus_handle_t &i2cBeginHandle, i2c_master_dev_handle_t &mpuDevHandle){
     i2c_master_bus_config_t i2c_mst_config = {};
     i2c_mst_config.clk_source = I2C_CLK_SRC_DEFAULT;
     i2c_mst_config.i2c_port = I2C_PORT;
@@ -13,7 +13,7 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBeginHandle, i2c_master_de
     i2c_mst_config.glitch_ignore_cnt = I2C_GLITCH_IGNORE_CNT;
     i2c_mst_config.flags.enable_internal_pullup = false;
 
-    esp_err_t errKey = i2c_new_master_bus(&i2c_mst_config, &i2cBusHandle);
+    esp_err_t errKey = i2c_new_master_bus(&i2c_mst_config, &i2cBeginHandle);
     if(errKey == ESP_ERR_INVALID_ARG){
         return Result::INVALID_ARG_BUS;
     }else if(errKey == ESP_ERR_NO_MEM){
@@ -27,7 +27,7 @@ Result Mpu6500::beginWrite(i2c_master_bus_handle_t i2cBeginHandle, i2c_master_de
     i2c_dev_config.device_address = MPU_ADDRESS;
     i2c_dev_config.scl_speed_hz = MPU_SCL_SPEED;
 
-    errKey = i2c_master_bus_add_device(i2cBusHandle, &i2c_dev_config, &mpuDevHandle);
+    errKey = i2c_master_bus_add_device(i2cBeginHandle, &i2c_dev_config, &mpuDevHandle);
     if(errKey == ESP_OK){
         return Result::SUCCESS;
     }else if(errKey == ESP_ERR_INVALID_ARG){
@@ -53,9 +53,9 @@ void Mpu6500::write(i2c_master_dev_handle_t mpuDevHandle, uint8_t registerAddres
         ESP_ERROR_CHECK(i2c_master_transmit(mpuDevHandle, dataWrite, sizeof(dataWrite), -1));
     }
 Result Mpu6500::begin(i2c_master_bus_handle_t i2cBeginBusHandle, i2c_master_dev_handle_t mpuBeginDevHandle) {
+    Result tempResult = beginWrite(i2cBeginBusHandle, mpuBeginDevHandle);
     i2cBusHandle = i2cBeginBusHandle;
     mpuDevHandle = mpuBeginDevHandle;
-    Result tempResult = beginWrite(i2cBeginBusHandle, mpuBeginDevHandle);
     if (tempResult == Result::SUCCESS) {
         uint8_t tempRead = read(mpuBeginDevHandle, WHO_AM_I_REGISTER);
         esp_err_t whoCheck = i2c_master_transmit_receive(mpuBeginDevHandle, &WHO_AM_I_REGISTER, sizeof(WHO_AM_I_REGISTER), &tempRead, 1, -1);

@@ -14,7 +14,7 @@ for(;;){
         if(ProcessedMessage.QueueMessage == CurrentState::ACTIVE){
                 ESP_LOGI(
                     TAG,
-                    "Accelerometer:        X=%.4f       Y=%.4f       Z=%.4f",
+                    "Accelerometer: X=%.4f       Y=%.4f       Z=%.4f",
                     ProcessedMessage.QueueVariables.ax,
                     ProcessedMessage.QueueVariables.ay,
                     ProcessedMessage.QueueVariables.az);
@@ -25,7 +25,7 @@ for(;;){
                     ProcessedMessage.QueueVariables.gx,
                     ProcessedMessage.QueueVariables.gy,
                     ProcessedMessage.QueueVariables.gz);
-            }else{
+            }else if(ProcessedMessage.QueueMessage == CurrentState::IDLE){
             ESP_LOGI(TAG, "----------------------");
             }
         }else{
