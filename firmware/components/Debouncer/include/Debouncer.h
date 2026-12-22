@@ -9,7 +9,7 @@ class Debouncer {
     const Button& refButton;
     unsigned long minDebounceTime = 0;
     unsigned long maxDebounceTime = 500;
-    unsigned long refBounceTime = 50;
+    unsigned long refBounceTimeInMicro = 50000;
     unsigned long changeDetect = 0;
 
   public:

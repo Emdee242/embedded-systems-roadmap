@@ -4,8 +4,8 @@
 #include "esp_timer.h"
 Debouncer::Debouncer(const Button& btn) : refButton(btn){};
 void Debouncer::setBounceTime(unsigned long x) {
-    refBounceTime = x;
-    assert(refBounceTime > minDebounceTime && refBounceTime < maxDebounceTime);
+    refBounceTimeInMicro = x;
+    assert(refBounceTimeInMicro > minDebounceTime && refBounceTimeInMicro < maxDebounceTime);
 }
 void Debouncer::update() {
     initialState = officialState;
@@ -13,7 +13,7 @@ void Debouncer::update() {
     if (lastRawRead != tempReadState) {
         changeDetect = esp_timer_get_time();
     }
-    if ((esp_timer_get_time() - changeDetect) >= refBounceTime) {
+    if ((esp_timer_get_time() - changeDetect) >= refBounceTimeInMicro) {
         officialState = tempReadState;
     }
     lastRawRead = tempReadState;
