@@ -41,7 +41,7 @@ Every milestone builds upon the previous one.
 - [x] Milestone 4 — Firmware Architecture
 - [x] Milestone 5 — Professional Firmware Practices
 - [x] Milestone 6 — FreeRTOS
-- [ ] Milestone 7 — ESP-IDF
+- [x] Milestone 7 — ESP-IDF
 - [ ] Milestone 8 — Networking & Industrial IoT
 
 ---
