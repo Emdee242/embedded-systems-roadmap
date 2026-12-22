@@ -621,6 +621,6 @@ It just prints a Hello World string in 1000 millisecond succession.
 ## Day 4 - Finish Porting Firmware
 **What it is** Reconfiguration of the entire Arduino Codebase to ESP-IDF dependent architecture.
 
-**Reality** I removed some pre-existing architecture and code due to the ESP-IDF already having those features. Some included my logger in both the mpu6500 driver and the application.
+**Reality** I removed some pre-existing architecture and code due to the ESP-IDF already having those features. Some included my logger in both the mpu6500 driver and the application. Since the porting of the arduino based code to ESP-IDF is done, i created a tag for the final arduino based version and i also am moving it to the [Experiments](../experiments/embedded-systems-roadmap) folder
 
 **Known Limitation** None.
